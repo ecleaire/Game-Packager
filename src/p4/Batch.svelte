@@ -14,15 +14,17 @@
  export let standardStart=false;
  export let busy=false;
  let jobs=[],seq=0,drag=false,target=direct?'html':'current',url='',status='',notice='',cancel=false,reader,active,picker,replaceId=0,destroyed=false;
+ let online=false;
  let completed=0,total=0,phase='',revision=0;
  const size=n=>n<1048576?Math.max(1,Math.round(n/1024))+' KB':(n/1048576).toFixed(1)+' MB';
  const refresh=()=>jobs=jobs.slice();
  $: format=target==='current'?options.target:target;
+ $: invalidate(format,options,debug,standardStart,online);
  $: ok=jobs.filter(x=>x.link).length;
  $: failed=jobs.filter(x=>x.error).length;
  $: waiting=jobs.length-ok-failed;
  $: bytes=jobs.reduce((n,x)=>n+x.file.size,0);
- $: invalidate(format,options,debug,standardStart);
+
  function release(x){if(x.link)URL.revokeObjectURL(x.link);x.link='';x.blob=null;x.error='';x.step='';x.scan=null}
  function clearZip(){auto=false;if(url)URL.revokeObjectURL(url);url='';status=''}
  function invalidate(){
@@ -83,6 +85,7 @@
          if(cancel)break;
          const opts=deepClone(defaults);
          opts.target=out;
+         if(direct)opts.cloudVariables.mode=online?"ws":"local";
          opts.app.windowTitle=Packager.getWindowTitleFromFileName(x.file.name);
          opts.app.packageName=Packager.getDefaultPackageNameFromFileName(x.file.name);
          opts.projectId='p4-@'+x.file.name;
@@ -136,7 +139,8 @@
  </ol>
  {/if}
  <label class="qformat">出力形式<select bind:value={target} aria-label="一括変換の出力形式" disabled={busy}>{#if !direct}<option value="current">上の出力形式と同じ</option>{/if}{#each targets as t}<option value={t[0]}>{t[1]}</option>{/each}</select></label>
- {#if direct}<div class="qopts"><label><input type="checkbox" disabled={busy} bind:checked={debug}> 開発用ツール</label><label><input type="checkbox" disabled={busy} bind:checked={standardStart}> 緑の旗で開始</label></div>{/if}
+ {#if direct}<div class="qopts"><label><input type="checkbox" disabled={busy} bind:checked={debug}> 開発用ツール</label><label><input type="checkbox" disabled={busy} bind:checked={standardStart}> 緑の旗で開始</label><label><input type="checkbox" disabled={busy} bind:checked={online}> クラウド変数をオンライン共有</label></div>
+ {#if online}<p>ゲーム実行時に TurboWarp のサーバーに接続し、クラウド変数を共有します。個人情報を入れないでください。</p>{/if}{/if}
  {#if !['html','zip','zip-one-asset'].includes(format)}<p>アプリは1作品で数百 MB になる場合があります。少数ずつの変換をおすすめします。</p>{/if}
  {#if busy}<progress max={total||1} value={completed}></progress>{/if}
  <div class="qstatus" role="status">{phase||status}{#if ok||failed}　成功 {ok} 件　失敗 {failed} 件{/if}</div>

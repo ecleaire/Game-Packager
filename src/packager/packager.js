@@ -1848,7 +1848,7 @@ Packager.DEFAULT_OPTIONS = () => ({
     pointerlock: false,
   },
   cloudVariables: {
-    mode: 'ws',
+    mode: 'local',
     cloudHost: 'wss://clouddata.turbowarp.org',
     custom: {},
     specialCloudBehaviors: false,

@@ -5,6 +5,15 @@ const glob = require('glob');
 const dist = pathUtil.join(__dirname, '..', '..', 'dist');
 console.log(`dist: ${dist}`);
 
+// Keep the notices with the JS, including when the runtime is copied into a game.
+const readBundle = (file) => {
+  const js = fs.readFileSync(file, 'utf8');
+  const banner = '/*! For license information please see ' + pathUtil.basename(file) + '.LICENSE.txt */';
+  if (!js.includes(banner)) return js;
+  const notices = fs.readFileSync(file + '.LICENSE.txt', 'utf8');
+  if (!notices.trim()) throw new Error('Empty license notices: ' + file);
+  return js.replace(banner, () => notices + '\n');
+};
 const scaffoldingFiles = glob.sync('scaffolding/*.js', {
   cwd: dist
 });
@@ -12,7 +21,7 @@ console.log(`scaffolding: ${scaffoldingFiles.join(', ')}`);
 const scaffoldingAssets = {};
 for (const path of scaffoldingFiles) {
   if (path.includes('extension-worker')) continue;
-  scaffoldingAssets[path] = fs.readFileSync(pathUtil.join(dist, path), 'utf-8');
+  scaffoldingAssets[path] = readBundle(pathUtil.join(dist, path));
 }
 
 const indexPath = pathUtil.join(dist, 'index.html');
@@ -21,7 +30,7 @@ const indexContent = fs.readFileSync(indexPath, 'utf8');
 
 const jsPath = pathUtil.join(dist, indexContent.match(/<script src="(.*)"><\/script>/)[1]);
 console.log(`packager.js: ${jsPath}`);
-const jsContent = fs.readFileSync(jsPath, 'utf-8');
+const jsContent = readBundle(jsPath);
 
 const faviconPath = pathUtil.join(__dirname, '../../static/favicon.ico');
 const faviconData = fs.existsSync(faviconPath) ? fs.readFileSync(faviconPath) : null;

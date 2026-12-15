@@ -722,7 +722,7 @@
         <div transition:fade|local>
           <label class="option">
             {$_('options.cloudVariablesHost')}
-            <!-- Examples of valid values: -->
+            <small>オンライン共有を使うと、ゲーム実行時に指定先へクラウド変数を送信します。個人情報を入れないでください。</small>
             <!-- wss://clouddata.turbowarp.org -->
             <!-- ws:localhost:8080 -->
             <input type="text" bind:value={$options.cloudVariables.cloudHost} pattern="wss?:.*">
