@@ -31,9 +31,12 @@ If this is set to an empty string, the link is removed.
 
 export const APP_NAME = 'Game Packager';
 export const WEBSITE = 'https://ecleaire.github.io/Game-Packager/';
+export const RELEASE = '1.0.1';
+export const RELEASE_SOURCE = WEBSITE + 'Game-Packager-source-v' + RELEASE + '.zip';
 export const COPYRIGHT_NOTICE = `Copyright (C) 2021-2024 Thomas Weber
 Game Packager is an independent modification of TurboWarp Packager.
-Modified source: https://github.com/ecleaire/Game-Packager
+Modified software source (v${RELEASE}): ${RELEASE_SOURCE}
+This notice covers the tool code, not the rights to the packaged project or its assets.
 
 The Source Code Form of this program is available under the terms of the
 Mozilla Public License, v. 2.0. You can obtain a copy of the license at

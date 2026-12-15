@@ -285,11 +285,11 @@
        {#if $type==='id'}
         <label for="scratchid">Scratch で公開中の作品の ID または URL</label>
         <input id="scratchid" type="text" value={getDisplayedProjectURL()} on:keypress={submitOnEnter} on:input={handleInput} on:focus={handleFocus}>
-        <p>{$_('select.unsharedProjects')}</p>
+        <p>読み込むと作品IDを TurboWarp の中継サービスに送り、Scratch から作品を取得します。作品IDを送信したくない場合は「ファイル」を選んでください。</p>
        {:else}
         <label for="projecturl">プロジェクトファイルの URL</label>
         <input id="projecturl" type="text" bind:value={$projectUrl} placeholder="https://example.com/game.sb3" on:keypress={submitOnEnter}>
-        <p>外部からの読み込みを許可している URL を指定してください。</p>
+        <p>指定先に接続します。利用許可のある作品の URL を入力してください。</p>
        {/if}
        <button class="primary" on:click={load}>読み込む</button>
       </div>

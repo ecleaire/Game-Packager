@@ -8,7 +8,7 @@ import pngToAppleICNS from './icns.js';
 import {buildId, verifyBuildId} from './build-id.js';
 import {encode} from './base85.js';
 import {parsePlist, generatePlist} from './plist.js';
-import {APP_NAME, WEBSITE, COPYRIGHT_NOTICE, ACCENT_COLOR} from './brand.js';
+import {APP_NAME, WEBSITE, COPYRIGHT_NOTICE, ACCENT_COLOR, RELEASE, RELEASE_SOURCE} from './brand.js';
 import {OutdatedPackagerError} from '../common/errors.js';
 import {darken} from './colors.js';
 import {Adapter} from './adapter.js';
@@ -758,15 +758,6 @@ app.on('session-created', (session) => {
     });
   });
 
-  const referer = 'https://packager.turbowarp.org/referer.html#' + app.getName();
-  session.webRequest.onBeforeSendHeaders((details, callback) => {
-    callback({
-      requestHeaders: {
-        ...details.requestHeaders,
-        referer
-      }
-    });
-  });
 });
 
 app.on('window-all-closed', () => {
@@ -1270,6 +1261,8 @@ cd "$(dirname "$0")"
 <html>
 <head>
   <meta charset="utf-8">
+  <meta name="generator" content="Game Packager v${RELEASE}">
+  <!-- Independent build. Tool source and license notices (not the game assets): ${RELEASE_SOURCE} -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <!-- We only include this to explicitly loosen the CSP of various packager environments. It does not provide any security. -->
   <meta http-equiv="Content-Security-Policy" content="default-src * 'self' 'unsafe-inline' 'unsafe-eval' data: blob:">

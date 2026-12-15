@@ -26,3 +26,14 @@ npm run build-standalone-prod
 
 [TurboWarp Packager](https://github.com/TurboWarp/packager) 3.14.0 をベースにした改変版です。[MPL-2.0](LICENSE) および [上流の説明](UPSTREAM.md) を参照してください。Joy-Con 関連のライセンス表記は src/packager/joycon.js にあります。
 
+
+## 配布時の確認事項
+
+- 自作の作品、または利用条件を確認した作品を変換してください。作品に含まれる画像・音声・フォントなどの権利と、ツールのライセンスは別です。
+- 出力に含まれる著作権表示、ソースの案内、ライセンスファイルを残してください。HTML を圧縮・編集する場合もご注意ください。
+- 作品IDで読み込む場合は TurboWarp の中継サービスを利用し、Scratch から作品を取得します。指定URL、拡張機能、クラウド変数、アプリ用の追加ファイルなども外部通信を伴う場合があります。
+- [Scratch の商標ガイドライン](https://mitscratch.freshdesk.com/en/support/solutions/articles/4000232107-scratch-trademark-guidelines) と [MPL 2.0](https://www.mozilla.org/en-US/MPL/2.0/) を参照してください。
+
+### リリース作業
+
+src/packager/brand.js の RELEASE を更新し、その版のソースを docs/Game-Packager-source-v版番号.zip に保存します。過去の出力から参照される版別 ZIP は保持してください。公開前に変換済み HTML のライセンス表示とリンク先を確認します。

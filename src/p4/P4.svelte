@@ -16,7 +16,7 @@
   import {isSupported, isSafari, isStandalone, version} from './environment.js';
   import {
     APP_NAME,
-    FEEDBACK_PRIMARY,
+    RELEASE, RELEASE_SOURCE, FEEDBACK_PRIMARY,
     FEEDBACK_SECONDARY,
     ACCENT_COLOR,
     SOURCE_CODE,
@@ -195,15 +195,15 @@
 
   <footer class="foot">
     <div class="legal">
-     <div class="release"><strong>Game Packager</strong> <span>v1.0.0</span> · 非公式ツール</div>
+     <div class="release"><strong>Game Packager</strong> <span>v{RELEASE}</span> · 非公式ツール</div>
      <details>
       <summary>免責事項・ライセンス</summary>
       <p>Game Packager は独立したプロジェクトです。Scratch Foundation や TurboWarp 開発チームが提供・公認するサービスではありません。</p>
-      <p>すべての作品や機器での動作は保証していません。元のファイルを保管し、配布前に実際の利用環境で動作を確認してください。</p>
+      <p>すべての作品や機器での動作は保証していません。配布時は変換後のファイルに含まれる著作権表示・ライセンスとソースの案内を残してください。元のファイルを保管し、配布前に実際の利用環境で動作を確認してください。</p>
       <p>作品・画像・音声などの利用や再配布に必要な許可と、作者名の表示などのライセンス条件を確認してください。変換によって権利や利用条件は変わりません。</p>
       <p>法令で認められる範囲で、本ツールの利用に伴うデータの消失や損害について、開発者は責任を負いません。</p>
       <p><a href="https://github.com/TurboWarp/packager">TurboWarp Packager 3.14.0</a> を基に、一括変換やコントローラー対応などを追加しています。</p>
-      <a href={SOURCE_CODE}>改変版のソースコード</a> · <a href="https://www.mozilla.org/en-US/MPL/2.0/">MPL 2.0</a> · <a href={FEEDBACK_PRIMARY.link}>不具合の報告</a>
+      <a href={RELEASE_SOURCE}>この版のソース（ZIP）</a> · <a href={SOURCE_CODE}>GitHub</a> · <a href="https://www.mozilla.org/en-US/MPL/2.0/">MPL 2.0</a> · <a href={FEEDBACK_PRIMARY.link}>不具合の報告</a>
      </details>
     </div>
     <div class="prefs"><SelectLocale/><SelectTheme/></div>
