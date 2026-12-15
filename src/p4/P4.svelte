@@ -136,7 +136,7 @@
 <main aria-hidden={modalVisible} class:is-not-safari={!isSafari}>
   <header class="topbar">
    <div class="barinner">
-    <div class="wordmark"><span class="logo"><Glyph name="cube"/></span>Game Packager</div>
+    <div class="wordmark"><img class="logo" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiPgogPGRlZnM+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJ2IiB4Mj0iLjcyIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzlCNzdGRiIvPjxzdG9wIG9mZnNldD0iLjU1IiBzdG9wLWNvbG9yPSIjNjk0NEU3Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNDEyMUFDIi8+PC9saW5lYXJHcmFkaWVudD4KIDwvZGVmcz4KIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE2IiBmaWxsPSJ1cmwoI3YpIi8+CiA8cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTAgMTkgMzAgOXEyLTEgNCAwbDIwIDEwLTIyIDExeiIvPgogPHBhdGggZmlsbD0iI0M3QjdGRiIgZD0ibTE5IDE0LjUgNi0zTDQ3IDIybC02IDN6Ii8+CiA8cGF0aCBmaWxsPSIjRTJEQUZGIiBkPSJtOSAyMyAyMSAxMC41VjU2TDExIDQ2LjVxLTItMS0yLTN6Ii8+CiA8cGF0aCBmaWxsPSIjQjdBMkZGIiBkPSJNNDEgMzAgNTQgMjMuNVYzMHoiLz4KIDxwYXRoIGZpbGw9IiM2NUZGREMiIGQ9Ik00MiAzNGgxNXYxNWwtNS01LTEzIDEzLTUtNSAxMy0xM3oiLz4KPC9zdmc+"/>Game Packager</div>
     <nav>
       {#if hosted}
        <a href="./NS-Debug-Test.html" target="_blank" rel="noopener" aria-label="入力テスト"><Glyph name="pad"/><span>入力テスト</span></a>

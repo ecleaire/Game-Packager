@@ -10,7 +10,7 @@ main .topbar{background:var(--card);border-bottom:1px solid var(--line)}
 .barinner,.wordmark,.barinner nav,.barinner a,.logo,.night,.tabs,.tabs label,.sample,.sample a,.chosen,.actionbar,.actionbar label,.prefs,.foot{display:flex;align-items:center}
 .barinner{max-width:1136px;padding:0 5%;height:74px;margin:auto;justify-content:space-between}
 .wordmark{gap:11px;font-size:1.36rem;font-weight:750;letter-spacing:-.8px}
-.logo{width:38px;height:38px;justify-content:center;border-radius:11px;color:white;background:linear-gradient(135deg,#946cff,#5736d5);box-shadow:0 3px 6px #6333d829}
+.logo{width:38px;height:38px;justify-content:center;border-radius:25%;box-shadow:0 3px 6px #6333d829}
 .logo svg{width:27px;height:27px}
 .barinner nav{gap:26px}
 main .topbar a{color:var(--sub);font-size:.92rem;font-weight:600;gap:8px}
