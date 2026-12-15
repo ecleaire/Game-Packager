@@ -5,14 +5,17 @@
   <linearGradient id="pad" x2=".08" y2="1"><stop stop-color="#dfc3ff"/><stop offset=".52" stop-color="#aa78ff"/><stop offset="1" stop-color="#7741fc"/></linearGradient>
  </defs>
  <rect x="2" y="2" width="124" height="124" rx="22" fill="url(#night)"/>
- <path fill="url(#arc)" d="M20 70A45 45 0 1 1 108 70Q105 62 98 57A34.2 34.2 0 0 0 30 57Q23 62 20 70Z"/>
- <path fill="#e6cfff" d="M53 39 64 33 75 39 64 45Z"/>
- <path fill="#c39aff" d="M52 41 63 47V59L52 53Z"/>
- <path fill="#9564ff" d="M76 41 65 47V59L76 53Z"/>
- <path fill="url(#pad)" d="M64 63H60C54 63 54 55 43 55Q28 55 22 73C18 84 12 97 16 104C20 113 29 115 36 107L44 98Q47 95 52 95H76Q81 95 84 98L92 107C99 115 108 113 112 104C116 97 110 84 106 73Q100 55 85 55C74 55 74 63 68 63Z"/>
- <g fill="#020b37">
-  <rect x="38.5" y="66" width="8" height="23" rx="2.6"/>
-  <rect x="30.5" y="73.5" width="24" height="8" rx="2.6"/>
-  <circle cx="80" cy="82.5" r="5.5"/><circle cx="91" cy="72.5" r="5.5"/>
+ <path fill="#dec6ff" d="M20 38 60 17Q64 15 68 17L108 38 64 61Z"/>
+ <path fill="#ab7cff" d="M37 29 48 23.2 92 46.4 81 52.1Z"/>
+ <path fill="url(#pad)" d="M17 43 61 66V113L21 92Q17 90 17 85Z"/>
+ <path fill="url(#arc)" d="M111 43 67 66V113L107 92Q111 90 111 85Z"/>
+ <g fill="#030e3e">
+  <g transform="matrix(1 .52 0 1 39 78)">
+   <rect x="-4" y="-14" width="8" height="28" rx="2.5"/>
+   <rect x="-13" y="-4" width="26" height="8" rx="2.5"/>
+  </g>
+  <g transform="matrix(1 -.52 0 1 89 78)">
+   <circle cx="-7" cy="4" r="5.7"/><circle cx="7" cy="-4" r="5.7"/>
+  </g>
  </g>
 </svg>
