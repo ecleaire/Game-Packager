@@ -30,21 +30,23 @@ If this is set to an empty string, the link is removed.
 */
 
 export const APP_NAME = 'Game Packager';
-export const WEBSITE = 'https://packager.turbowarp.org/';
+export const WEBSITE = 'https://ecleaire.github.io/Game-Packager/';
 export const COPYRIGHT_NOTICE = `Copyright (C) 2021-2024 Thomas Weber
+Game Packager is an independent modification of TurboWarp Packager.
+Modified source: https://github.com/ecleaire/Game-Packager
 
 The Source Code Form of this program is available under the terms of the
 Mozilla Public License, v. 2.0. You can obtain a copy of the license at
 https://www.mozilla.org/en-US/MPL/2.0/.`;
 export const ACCENT_COLOR = '#1864ba';
-export const SOURCE_CODE = 'https://github.com/TurboWarp/packager';
+export const SOURCE_CODE = 'https://github.com/ecleaire/Game-Packager';
 export const FEEDBACK_PRIMARY = {
-  name: 'Scratch',
-  link: 'https://scratch.mit.edu/users/GarboMuffin/#comments'
+  name: 'GitHub Issues',
+  link: 'https://github.com/ecleaire/Game-Packager/issues'
 };
 export const FEEDBACK_SECONDARY = {
   name: 'GitHub',
-  link: 'https://github.com/TurboWarp/packager/issues'
+  link: 'https://github.com/ecleaire/Game-Packager/issues'
 };
 export const DONATE = '';
-export const PRIVACY_POLICY = 'https://turbowarp.org/privacy.html';
+export const PRIVACY_POLICY = '';

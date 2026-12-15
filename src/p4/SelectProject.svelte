@@ -264,12 +264,12 @@
     </div>
   {:else}
     <div class="intro">
-      <h1>Scratch 作品を<span>変換</span></h1>
+      <h1>ゲームを<span>変換</span></h1>
       <p>HTML、ZIP、Windows アプリなどに書き出せます。Kurikit の Joy-Con 操作にも対応。</p>
     </div>
     <div class="importer">
      <div class="tabs" role="group" aria-label="読み込み方法">
-      {#each [['file','file','ファイル'],['id','hash','Scratch ID'],['url','link','URL']] as item}
+      {#each [['file','file','ファイル'],['id','hash','作品ID'],['url','link','URL']] as item}
        <label class:selected={$type===item[0]}><input type="radio" name="project-type" value={item[0]} bind:group={$type} on:change={()=>hint=''}><Glyph name={item[1]}/>{item[2]}</label>
       {/each}
      </div>
@@ -283,7 +283,7 @@
      {:else}
       <div class="remote">
        {#if $type==='id'}
-        <label for="scratchid">公開中の Scratch 作品の ID または URL</label>
+        <label for="scratchid">Scratch で公開中の作品の ID または URL</label>
         <input id="scratchid" type="text" value={getDisplayedProjectURL()} on:keypress={submitOnEnter} on:input={handleInput} on:focus={handleFocus}>
         <p>{$_('select.unsharedProjects')}</p>
        {:else}

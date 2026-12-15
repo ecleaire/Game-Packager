@@ -54,6 +54,13 @@
 </script>
 
 <style>
+  .legal{max-width:44rem;line-height:1.7;text-align:left}
+  .legal .release{margin:0}
+  .release span{font-weight:650}
+  .legal summary{cursor:pointer;font-weight:600}
+  .legal details[open]{padding-bottom:1rem}
+  .legal a{text-decoration:underline;text-underline-offset:3px}
+  @media(max-width:720px){.legal .release,.legal summary{text-align:center}}
   button.wordmark {background:none;border:none;padding:0;color:inherit;font-family:inherit;cursor:pointer;border-radius:8px}
   button.wordmark:hover {opacity:.84}
   button.wordmark:focus-visible {outline:3px solid #9772ff;outline-offset:4px}
@@ -187,11 +194,18 @@
   {/if}
 
   <footer class="foot">
-    <details><summary>Game Packager について</summary>
-     <p>TurboWarp Packager 3.14.0 をベースに、KuriKit の NS コントローラーに対応した非公式の変換ツールです。Joy-Con の接続には PC 版 Chrome または Edge を推奨します。</p>
-     <p>{$_('p4.disclaimer')}</p>
-     <a href={SOURCE_CODE}>TurboWarp Packager</a> · <a href="https://docs.turbowarp.org/packager">{$_('p4.documentation')}</a>
-    </details>
+    <div class="legal">
+     <div class="release"><strong>Game Packager</strong> <span>v1.0.0</span> · 非公式ツール</div>
+     <details>
+      <summary>免責事項・ライセンス</summary>
+      <p>Game Packager は独立したプロジェクトです。Scratch Foundation や TurboWarp 開発チームが提供・公認するサービスではありません。</p>
+      <p>すべての作品や機器での動作は保証していません。元のファイルを保管し、配布前に実際の利用環境で動作を確認してください。</p>
+      <p>作品・画像・音声などの利用や再配布に必要な許可と、作者名の表示などのライセンス条件を確認してください。変換によって権利や利用条件は変わりません。</p>
+      <p>法令で認められる範囲で、本ツールの利用に伴うデータの消失や損害について、開発者は責任を負いません。</p>
+      <p><a href="https://github.com/TurboWarp/packager">TurboWarp Packager 3.14.0</a> を基に、一括変換やコントローラー対応などを追加しています。</p>
+      <a href={SOURCE_CODE}>改変版のソースコード</a> · <a href="https://www.mozilla.org/en-US/MPL/2.0/">MPL 2.0</a> · <a href={FEEDBACK_PRIMARY.link}>不具合の報告</a>
+     </details>
+    </div>
     <div class="prefs"><SelectLocale/><SelectTheme/></div>
   </footer>
   </div>

@@ -1,6 +1,8 @@
 # Game Packager
 
-Scratch や Kurikit の作品をブラウザーで HTML・ZIP・デスクトップアプリに変換できます。Kurikit の NS コントローラー拡張にも対応しています。
+SB3・SB2・SB 形式の作品をブラウザーで HTML・ZIP・デスクトップアプリに変換できます。Kurikit の NS コントローラー拡張にも対応しています。
+
+本ツールは独立した非公式プロジェクトです。Scratch Foundation や TurboWarp 開発チームの提供・公認を受けたものではありません。利用前に画面下部の「免責事項・ライセンス」をご確認ください。
 
 ## 使い方
 
