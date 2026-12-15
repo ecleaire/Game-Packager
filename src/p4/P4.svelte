@@ -25,7 +25,7 @@
     PRIVACY_POLICY
   } from '../packager/brand.js';
 
-  let projectData;
+  let projectData, selector;
 
   const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
   let systemTheme = darkMedia.matches ? 'dark' : 'light';
@@ -54,6 +54,9 @@
 </script>
 
 <style>
+  button.wordmark {background:none;border:none;padding:0;color:inherit;font-family:inherit;cursor:pointer;border-radius:8px}
+  button.wordmark:hover {opacity:.84}
+  button.wordmark:focus-visible {outline:3px solid #9772ff;outline-offset:4px}
   :root {
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     background: white;
@@ -136,7 +139,7 @@
 <main aria-hidden={modalVisible} class:is-not-safari={!isSafari}>
   <header class="topbar">
    <div class="barinner">
-    <div class="wordmark"><img class="logo" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJwIiB4Mj0iLjE4IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2VjZDZmZiIvPjxzdG9wIG9mZnNldD0iLjQ2IiBzdG9wLWNvbG9yPSIjYmE4YWZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNzc0MWZmIi8+PC9saW5lYXJHcmFkaWVudD48cmFkaWFsR3JhZGllbnQgaWQ9ImIiIGN5PSIwIiByPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMTAyNzY5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDEwOTM0Ii8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyNCIgZmlsbD0idXJsKCNiKSIvPjxwYXRoIGZpbGw9InVybCgjcCkiIGQ9Ik0zMCAxNUg4NkwxMDYgMzVWMTA1UTEwNiAxMTMgOTggMTEzSDMwUTIyIDExMyAyMiAxMDVWMjNRMjIgMTUgMzAgMTUiLz48cGF0aCBmaWxsPSIjMDQwZDNiIiBkPSJNMzUgMzBIODJMOTMgNDFWNzZIMzVaIE0zOSA4N0g0OFYxMTRIMzlaIE01OSA4N0g2OFYxMTRINTlaIE03OSA4N0g4OFYxMTRINzlaIi8+PHBhdGggZmlsbD0iI2U1Y2FmZiIgZD0iTTU1IDM4IDc4IDUyIDU1IDY3WiIvPjwvc3ZnPg=="/>Game Packager</div>
+    <button class="wordmark" type="button" title="ホームに戻る" aria-label="Game Packager ホームに戻る" disabled={$progress.visible} on:click={()=>selector ? selector.home() : window.scrollTo(0,0)}><img class="logo" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJwIiB4Mj0iLjE4IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2VjZDZmZiIvPjxzdG9wIG9mZnNldD0iLjQ2IiBzdG9wLWNvbG9yPSIjYmE4YWZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNzc0MWZmIi8+PC9saW5lYXJHcmFkaWVudD48cmFkaWFsR3JhZGllbnQgaWQ9ImIiIGN5PSIwIiByPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMTAyNzY5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDEwOTM0Ii8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyNCIgZmlsbD0idXJsKCNiKSIvPjxwYXRoIGZpbGw9InVybCgjcCkiIGQ9Ik0zMCAxNUg4NkwxMDYgMzVWMTA1UTEwNiAxMTMgOTggMTEzSDMwUTIyIDExMyAyMiAxMDVWMjNRMjIgMTUgMzAgMTUiLz48cGF0aCBmaWxsPSIjMDQwZDNiIiBkPSJNMzUgMzBIODJMOTMgNDFWNzZIMzVaIE0zOSA4N0g0OFYxMTRIMzlaIE01OSA4N0g2OFYxMTRINTlaIE03OSA4N0g4OFYxMTRINzlaIi8+PHBhdGggZmlsbD0iI2U1Y2FmZiIgZD0iTTU1IDM4IDc4IDUyIDU1IDY3WiIvPjwvc3ZnPg=="/>Game Packager</button>
     <nav>
       {#if hosted}
        <a href="./NS-Debug-Test.html" target="_blank" rel="noopener" aria-label="入力テスト"><Glyph name="pad"/><span>入力テスト</span></a>
@@ -148,7 +151,7 @@
   </header>
   <div class="desk" class:activeProject={!!projectData}>
   {#if isSupported}
-    <SelectProject bind:projectData />
+    <SelectProject bind:this={selector} bind:projectData />
   {:else}
     <Section accent="#4C97FF">
       <h2>{$_('p4.browserNotSupported')}</h2>

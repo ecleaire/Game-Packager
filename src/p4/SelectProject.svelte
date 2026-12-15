@@ -3,6 +3,17 @@
   let queue=null, batchPicker;
   let queueView;
   let queueBusy=false;
+  export function home(){
+    if(queueBusy)return;
+    if(document.querySelector(".queue .individual") && !confirm("ホームに戻ると一覧と変換結果が消えます。保存は済みましたか？"))return;
+    queue=null;
+    hint="";
+    $type="file";
+    if(fileInputElement)fileInputElement.value="";
+    if(inputForRememberingProjectFile)inputForRememberingProjectFile.value="";
+    resetProjectAndCancelTask();
+    window.scrollTo(0,0);
+  }
   function openBatch(files){
     if(queueView){queueView.append(files);return}
     resetProjectAndCancelTask();
