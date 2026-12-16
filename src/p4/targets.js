@@ -5,6 +5,16 @@ export default [
     "1つの HTML ファイルで配布できます。"
   ],
   [
+    "html-compat",
+    "HTML（描画互換版）",
+    "WebGL 不要の Canvas 2D 版です。特殊効果・当たり判定・拡張機能に制限があります。"
+  ],
+  [
+    "exe-compat",
+    "Windows EXE（描画互換版）",
+    "Windows x64 用の単体 EXE。WebView2 必須。ソフトウェア描画を使い、WebGL が使えない場合は Canvas 2D を試します。未署名です。"
+  ],
+  [
     "zip",
     "Web ZIP",
     "展開した内容を Web サーバーに配置します。"

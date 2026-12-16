@@ -1,3 +1,4 @@
+import CanvasRenderer from './canvas-renderer.js';
 import JSZip from '@turbowarp/jszip';
 
 import {VM, Renderer, AudioEngine, BitmapAdapter} from './scratch-libraries.js';
@@ -353,7 +354,8 @@ class Scaffolding extends EventTarget {
       this.cloudManager.projectReady();
     });
 
-    this.renderer = new Renderer(
+    const Draw = this.useCanvas2D ? CanvasRenderer : Renderer;
+    this.renderer = new Draw(
       this._canvas,
       -this.width / 2,
       this.width / 2,

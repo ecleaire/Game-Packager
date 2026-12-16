@@ -195,7 +195,7 @@
     previewer = new Preview();
     const task = new Task();
     const optionsClone = deepClone($options);
-    optionsClone.target = 'html';
+    optionsClone.target = optionsClone.target === 'html-compat' ? 'html-compat' : 'html';
     try {
       result = await task.do(runPackager(task, optionsClone));
       task.done();
@@ -847,6 +847,9 @@
         <input type="radio" name="environment" bind:group={$options.target} value="html">
         {$_('options.html')}
       </label>
+      <label class="option"><input type="radio" name="environment" bind:group={$options.target} value="html-compat">HTML（描画互換版）</label>
+      <label class="option"><input type="radio" name="environment" bind:group={$options.target} value="exe-compat">Windows EXE（描画互換版）
+      </label>
       <label class="option">
         <input type="radio" name="environment" bind:group={$options.target} value="zip">
         {$_('options.zip')}
@@ -922,7 +925,7 @@
   </div>
 </Section>
 
-{#if $options.target !== 'html'}
+{#if !['html','html-compat','exe-compat'].includes($options.target)}
   <div in:fade|local>
     <Section
       accent="#FF661A"

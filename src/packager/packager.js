@@ -1,3 +1,4 @@
+import windowsHost from '../windows/host.js';
 import {nsRuntime,nsElectron,nsLicense,nsDevelopment} from './joycon.js';
 import {EventTarget, CustomEvent} from '../common/event-target.js';
 import sha256 from './sha256.js';
@@ -1033,7 +1034,7 @@ cd "$(dirname "$0")"
     let storageProgressStart;
     let storageProgressEnd;
 
-    if (this.options.target === 'html') {
+    if (['html','html-compat','exe-compat'].includes(this.options.target)) {
       isZip = this.project.type !== 'blob';
       storageProgressStart = PROGRESS_FETCHED_COMPRESSED;
       storageProgressEnd = PROGRESS_EXTRACTED_COMPRESSED;
@@ -1438,7 +1439,7 @@ cd "$(dirname "$0")"
     </details>
   </div>
 
-  ${this.options.target === 'html' ? `<script>${this.script}</script>` : '<script src="script.js"></script>'}
+  ${['html','html-compat','exe-compat'].includes(this.options.target) ? `<script>${this.script}</script>` : '<script src="script.js"></script>'}
   <script>${removeUnnecessaryEmptyLines(`
     const appElement = document.getElementById('app');
     const launchScreen = document.getElementById('launch');
@@ -1471,6 +1472,7 @@ cd "$(dirname "$0")"
       scaffolding.resizeMode = ${stringifyForInlineScript(this.options.resizeMode)};
       scaffolding.editableLists = ${this.options.monitors.editableLists};
       scaffolding.usePackagedRuntime = ${this.options.packagedRuntime};
+      ${this.options.target === 'html-compat' ? 'scaffolding.useCanvas2D = true;' : this.options.target === 'exe-compat' ? "scaffolding.useCanvas2D = !document.createElement('canvas').getContext('webgl');" : ''}
       scaffolding.setup();
       scaffolding.appendTo(appElement);
 
@@ -1681,6 +1683,7 @@ cd "$(dirname "$0")"
     const run = async () => {
       const projectData = await getProjectData();
       await scaffolding.loadProject(projectData);
+      if (scaffolding.renderer.pending) await Promise.all(Array.from(scaffolding.renderer.pending));
       setProgress(1);
       loadingScreen.hidden = true;
       if (${this.options.autoplay}) {
@@ -1701,7 +1704,17 @@ cd "$(dirname "$0")"
 `;
     this.ensureNotAborted();
 
-    if (this.options.target !== 'html') {
+    if (this.options.target === 'exe-compat') {
+      const host = Uint8Array.from(atob(windowsHost), c => c.charCodeAt(0));
+      const bytes = new Uint8Array(host.length + html.byteLength + 8);
+      bytes.set(host);
+      bytes.set(html, host.length);
+      const footer = new DataView(bytes.buffer, bytes.length - 8);
+      footer.setUint32(0, html.byteLength, true);
+      footer.setUint32(4, 0x314b5047, true);
+      return {data: bytes, type: 'application/vnd.microsoft.portable-executable', filename: this.generateFilename('exe')};
+    }
+    if (!['html','html-compat'].includes(this.options.target)) {
       let zip;
       if (this.project.type === 'sb3' && this.options.target !== 'zip-one-asset') {
         zip = await (await getJSZip()).loadAsync(this.project.arrayBuffer);

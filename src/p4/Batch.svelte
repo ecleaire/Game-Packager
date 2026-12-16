@@ -56,7 +56,7 @@
  }
  function stop(){cancel=true;if(active)active.abort();if(reader)reader.terminate()}
  onDestroy(()=>{destroyed=true;stop();jobs.forEach(release);clearZip()});
- const filename=x=>String(x.id).padStart(3,'0')+'-'+x.file.name.replace(/\.sb[23]?$/i,'').replace(/[\\/:*?"<>|]/g,'_')+(x.format==='html'?'.html':'.zip');
+ const filename=x=>String(x.id).padStart(3,'0')+'-'+x.file.name.replace(/\.sb[23]?$/i,'').replace(/[\\/:*?"<>|]/g,'_')+(x.format==='exe-compat'?'.exe':x.format.startsWith('html')?'.html':'.zip');
  async function bundle(){
    const zip=new (await getJSZip())();
    const report=jobs.map(x=>{
@@ -151,7 +151,7 @@
  {/if}
  {#if direct}<div class="qopts"><label><input type="checkbox" disabled={busy} bind:checked={debug}> 開発用ツール</label><label><input type="checkbox" disabled={busy} bind:checked={standardStart}> 緑の旗で開始</label><label><input type="checkbox" disabled={busy} bind:checked={online}> クラウド変数をオンライン共有</label></div>
  {#if online}<p>ゲーム実行時に TurboWarp のサーバーに接続し、クラウド変数を共有します。個人情報を入れないでください。</p>{/if}{/if}
- {#if !['html','zip','zip-one-asset'].includes(format)}<p>アプリは1作品で数百 MB になる場合があります。少数ずつの変換をおすすめします。</p>{/if}
+ {#if format==='exe-compat'||format==='html-compat'}<p>{targets.find(t=>t[0]===format)[2]}</p>{:else if !['html','zip','zip-one-asset'].includes(format)}<p>アプリは1作品で数百 MB になる場合があります。少数ずつの変換をおすすめします。</p>{/if}
  {#if busy}<progress max={total||1} value={completed}></progress>{/if}
  <div class="qstatus" role="status">{phase||status}{#if ok||failed}　成功 {ok} 件　失敗 {failed} 件{/if}</div>
  <div class="qactions">

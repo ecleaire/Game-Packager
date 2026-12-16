@@ -47,3 +47,14 @@ src/packager/brand.js の RELEASE を更新し、その版のソースを docs/G
 ### v1.0.3
 
 通常変換と一括変換で、緑の旗・停止・一時停止・フルスクリーンを初期設定で表示します。ホームからの一括変換では「ゲーム画面の操作ボタン」で個別に変更できます。詳細設定からの一括変換は現在の作品の設定を引き継ぎます。
+
+### v1.1.0
+
+通常変換と一括変換の出力形式に、次の2種類を追加しました。
+
+- HTML（描画互換版）は WebGL を使わず Canvas 2D で描画します。画像効果、動画、当たり判定、WebGL 専用の拡張機能などは通常版と動作が異なる場合があります。
+- Windows EXE（描画互換版）は Windows x64 用の署名なし実行ファイルです。.NET Framework と WebView2 Runtime が必要です。WARP を使用し、起動時に WebGL を取得できない場合は Canvas 2D に切り替えます。
+
+Windows ホストを再生成するには Microsoft.Web.WebView2 1.0.4258.31 の NuGet パッケージを展開し、Windows で次のコマンドを実行してから本体をビルドします。ライセンスと注記は src/windows 内を参照してください。
+
+    ./src/windows/build.ps1 -Sdk <展開先>
