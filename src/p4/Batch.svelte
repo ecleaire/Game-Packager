@@ -139,6 +139,16 @@
  </ol>
  {/if}
  <label class="qformat">出力形式<select bind:value={target} aria-label="一括変換の出力形式" disabled={busy}>{#if !direct}<option value="current">上の出力形式と同じ</option>{/if}{#each targets as t}<option value={t[0]}>{t[1]}</option>{/each}</select></label>
+ {#if direct}
+ <details class="gameControls">
+  <summary>ゲーム画面の操作ボタン（{Object.values(options.controls).filter(item=>item.enabled).length}/4）</summary>
+  <div class="qopts">
+   {#each [['greenFlag','緑の旗'],['stopAll','停止'],['pause','一時停止'],['fullscreen','フルスクリーン']] as item}
+    <label><input type="checkbox" disabled={busy} bind:checked={options.controls[item[0]].enabled}> {item[1]}</label>
+   {/each}
+  </div>
+ </details>
+ {/if}
  {#if direct}<div class="qopts"><label><input type="checkbox" disabled={busy} bind:checked={debug}> 開発用ツール</label><label><input type="checkbox" disabled={busy} bind:checked={standardStart}> 緑の旗で開始</label><label><input type="checkbox" disabled={busy} bind:checked={online}> クラウド変数をオンライン共有</label></div>
  {#if online}<p>ゲーム実行時に TurboWarp のサーバーに接続し、クラウド変数を共有します。個人情報を入れないでください。</p>{/if}{/if}
  {#if !['html','zip','zip-one-asset'].includes(format)}<p>アプリは1作品で数百 MB になる場合があります。少数ずつの変換をおすすめします。</p>{/if}

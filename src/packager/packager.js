@@ -1810,16 +1810,16 @@ Packager.DEFAULT_OPTIONS = () => ({
   },
   controls: {
     greenFlag: {
-      enabled: false,
+      enabled: true,
     },
     stopAll: {
-      enabled: false,
+      enabled: true,
     },
     fullscreen: {
-      enabled: false
+      enabled: true
     },
     pause: {
-      enabled: false
+      enabled: true
     }
   },
   monitors: {
