@@ -149,8 +149,8 @@
   </div>
  </details>
  {/if}
- {#if direct}<div class="qopts"><label><input type="checkbox" disabled={busy} bind:checked={debug}> 開発用ツール</label><label><input type="checkbox" disabled={busy} bind:checked={standardStart}> 緑の旗で開始</label><label><input type="checkbox" disabled={busy} bind:checked={online}> クラウド変数をオンライン共有</label></div>
- {#if online}<p>ゲーム実行時に TurboWarp のサーバーに接続し、クラウド変数を共有します。個人情報を入れないでください。</p>{/if}{/if}
+ {#if direct}<div class="qopts"><label><input type="checkbox" disabled={busy} bind:checked={debug}> 開発用ツール</label><label><input type="checkbox" disabled={busy} bind:checked={options.autoplay}> 直接起動</label><label><input type="checkbox" disabled={busy} bind:checked={online}> クラウド変数をオンライン共有</label></div>
+ <p>許可済みの Joy-Con は自動接続。初回の許可・解除は Alt＋L（左）／Alt＋R（右）。開発用ツールをオンにすると操作バーが付きます。</p>{#if online}<p>ゲーム実行時に TurboWarp のサーバーに接続し、クラウド変数を共有します。個人情報を入れないでください。</p>{/if}{/if}
  {#if format==='exe-compat'||format==='html-compat'}<p>{targets.find(t=>t[0]===format)[2]}</p>{:else if !['html','zip','zip-one-asset'].includes(format)}<p>アプリは1作品で数百 MB になる場合があります。少数ずつの変換をおすすめします。</p>{/if}
  {#if busy}<progress max={total||1} value={completed}></progress>{/if}
  <div class="qstatus" role="status">{phase||status}{#if ok||failed}　成功 {ok} 件　失敗 {failed} 件{/if}</div>

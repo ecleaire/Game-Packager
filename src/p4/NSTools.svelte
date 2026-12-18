@@ -42,11 +42,11 @@
  {#if projectData.project.analysis.usesNS}
  <div class="nsdevice">
   <div class="padArt" aria-hidden="true"><i class="blue"></i><i class="red"></i></div>
-  <div><strong>Joy-Con {scan ? scan.sides.join('・') : ''}</strong><p>書き出したゲームの「入力確認」で接続をテストできます。</p></div>
+  <div><strong>Joy-Con {scan ? scan.sides.join('・') : ''}</strong><p>許可済みの Joy-Con は自動接続。ゲーム内で Alt＋L（左）／Alt＋R（右）を押すと接続・解除できます。</p></div>
  </div>
  {/if}
- <label class="devswitch"><span><b>TurboWarp 標準の起動画面</b><small>NS 作品を緑の旗で開始し、Joy-Con 操作バーは折りたたみます。自動開始が有効な場合はそのまま起動します。</small></span><input id="ns-standard" type="checkbox" bind:checked={standardStart}></label>
- <label class="devswitch"><span><b>開発用ツールを含める</b><small>NS 作品で仮想入力・記録・再生を使えます。配布時はオフにしてください。</small></span><input id="ns-debug" type="checkbox" role="switch" bind:checked={debug}></label>
+ {#if debug}<label class="devswitch"><span><b>TurboWarp 標準の起動画面</b><small>NS 作品を緑の旗で開始し、Joy-Con 操作バーは折りたたみます。自動開始が有効な場合はそのまま起動します。</small></span><input id="ns-standard" type="checkbox" bind:checked={standardStart}></label>{/if}
+ <label class="devswitch"><span><b>開発用ツールを含める</b><small>Joy-Con 操作バーを表示し、NS 作品で仮想入力・記録・再生を使えます。配布時はオフにしてください。</small></span><input id="ns-debug" type="checkbox" role="switch" bind:checked={debug}></label>
  <details id="ns-batch"><summary>複数の作品を一括変換</summary>
  <p>追加した作品に現在の設定を使います。タイトルと ID はファイル名に合わせます。</p>
  <Batch {options} {debug} {standardStart}/>

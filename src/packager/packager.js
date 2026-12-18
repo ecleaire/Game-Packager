@@ -317,7 +317,7 @@ class Packager extends EventTarget {
     ) {
       height += 48;
     }
-    if(this.project && this.project.analysis && this.project.analysis.usesNS && !this.standardStart)height+=width<=710?52:66;
+    if(this.project && this.project.analysis && this.project.analysis.usesNS && this.nsDebug && !this.standardStart)height+=width<=710?52:66;
     return {width, height};
   }
 
@@ -1687,6 +1687,7 @@ cd "$(dirname "$0")"
       setProgress(1);
       loadingScreen.hidden = true;
       if (${this.options.autoplay}) {
+        window.focus();
         scaffolding.start();
       } else {
         launchScreen.hidden = false;
@@ -1802,7 +1803,7 @@ Packager.DEFAULT_OPTIONS = () => ({
   stageWidth: 480,
   stageHeight: 360,
   resizeMode: 'preserve-ratio',
-  autoplay: false,
+  autoplay: true,
   username: 'player####',
   closeWhenStopped: false,
   projectId: '',

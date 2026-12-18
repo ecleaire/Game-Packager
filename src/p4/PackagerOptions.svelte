@@ -551,7 +551,7 @@
     <div class="group">
       <label class="option">
         <input type="checkbox" bind:checked={$options.autoplay}>
-        {$_('options.autoplay')}
+        {$_('options.autoplay')}（直接起動）
       </label>
       {#if $options.autoplay}
         {$_('options.autoplayHint')}
